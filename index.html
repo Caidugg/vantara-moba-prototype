@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Vantara: Eco da Fenda</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game" aria-label="Campo de batalha de Vantara"></canvas>
+
+    <header id="topbar">
+      <div class="brand"><span class="brand-sigil">⟡</span> VANTARA</div>
+      <div id="match-time">00:00</div>
+      <div id="score">0 / 0 / 0</div>
+      <div class="topbar-right">
+        <span id="gold">500 ouro</span>
+        <button id="btn-shop" class="ghost-btn" type="button">Loja [B]</button>
+      </div>
+    </header>
+
+    <aside id="champion-panel">
+      <div id="portrait"><span>K</span></div>
+      <div class="vitals">
+        <div class="vital-row"><span id="level">Nv. 1</span></div>
+        <div class="bar hp"><div id="hp-fill" class="fill"></div><span id="hp-text">720 / 720</span></div>
+        <div class="bar mp"><div id="mp-fill" class="fill"></div><span id="mp-text">340 / 340</span></div>
+      </div>
+    </aside>
+
+    <div id="minimap-wrap">
+      <canvas id="minimap" width="220" height="220"></canvas>
+      <div class="minimap-label">FENDA DE VANTARA</div>
+    </div>
+
+    <div id="combat-log" aria-live="polite"></div>
+
+    <div id="ability-bar">
+      <div class="ability" data-slot="Q"><span class="key">Q</span><span class="ability-name">—</span><span class="cooldown"></span></div>
+      <div class="ability" data-slot="W"><span class="key">W</span><span class="ability-name">—</span><span class="cooldown"></span></div>
+      <div class="ability" data-slot="E"><span class="key">E</span><span class="ability-name">—</span><span class="cooldown"></span></div>
+      <div class="ability ultimate" data-slot="R"><span class="key">R</span><span class="ability-name">—</span><span class="cooldown"></span></div>
+      <div class="ability passive"><span class="key">P</span><span class="ability-name">Passiva</span></div>
+      <div class="ability recall"><span class="key">B</span><span class="ability-name">Recuar</span></div>
+    </div>
+
+    <div id="respawn-overlay" class="hidden"><span>Você foi derrotado</span><strong id="respawn-timer">Renascer em 18s</strong></div>
+
+    <section id="shop" class="overlay hidden" aria-label="Loja de itens">
+      <div class="panel wide">
+        <header><h2>Forja de Vantara</h2><button class="ghost-btn" data-close="shop">Fechar</button></header>
+        <div id="shop-grid"></div>
+      </div>
+    </section>
+
+    <section id="champion-select" class="overlay hidden" aria-label="Seleção de campeões">
+      <div class="panel wide">
+        <header><h2>Escolha seu Campeão</h2><button class="ghost-btn" data-close="champion-select">Fechar</button></header>
+        <div id="champion-grid"></div>
+      </div>
+    </section>
+
+    <section id="result-overlay" class="overlay hidden">
+      <div class="panel result-panel">
+        <h1 id="result-title">Fim de partida</h1>
+        <div id="result-stats"></div>
+        <button id="result-restart" class="primary-btn">Nova partida</button>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

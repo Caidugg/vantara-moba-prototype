@@ -1,0 +1,13 @@
+node_modules/
+__pycache__/
+*.pyc
+.env
+*.zip
+out/
+work/
+*.mp3
+*.wav
+*.mp4
+scan_data.json
+scan_log.txt
+panel.html

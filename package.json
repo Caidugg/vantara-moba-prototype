@@ -1,0 +1,17 @@
+{
+  "name": "vantara-moba",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Vantara: Eco da Fenda - MOBA competitivo original",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node tools/dev-server.js",
+    "test": "node --test tests/*.test.js",
+    "sim": "node tools/simulate.js",
+    "balance": "node tools/balance.js"
+  },
+  "devDependencies": {
+    "ws": "^8.18.0"
+  }
+}

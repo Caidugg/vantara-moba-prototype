@@ -1,0 +1,115 @@
+:root {
+  --bg: #080d14;
+  --panel: rgba(10, 18, 28, 0.92);
+  --border: rgba(126, 198, 232, 0.26);
+  --azure: #4bc6ff;
+  --ember: #ff705f;
+  --text: #e7f2fa;
+  --muted: #8fa5b6;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Inter, system-ui, sans-serif;
+  user-select: none;
+}
+
+#app { position: relative; width: 100vw; height: 100vh; }
+#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+
+#topbar {
+  position: absolute; top: 0; left: 0; right: 0; height: 46px;
+  display: flex; align-items: center; justify-content: center; gap: 28px;
+  background: linear-gradient(180deg, rgba(5, 10, 17, 0.95), rgba(5, 10, 17, 0.55));
+  border-bottom: 1px solid var(--border); font-size: 14px; letter-spacing: 0.04em;
+}
+.brand { position: absolute; left: 18px; font-weight: 800; letter-spacing: 0.18em; color: var(--azure); }
+.brand-sigil { color: #fff; margin-right: 6px; }
+.topbar-right { position: absolute; right: 18px; display: flex; align-items: center; gap: 12px; }
+#match-time { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 17px; }
+#score { color: var(--muted); }
+#gold { color: #f5cf7a; font-weight: 700; }
+
+.ghost-btn, .primary-btn {
+  border: 1px solid var(--border); background: rgba(20, 38, 54, 0.8); color: var(--text);
+  border-radius: 6px; padding: 7px 12px; cursor: pointer; font: inherit; font-size: 12px;
+}
+.ghost-btn:hover { border-color: var(--azure); background: rgba(32, 64, 88, 0.9); }
+.primary-btn { background: linear-gradient(135deg, #1a6b95, #2a9fc5); border-color: #62c7ef; font-weight: 700; padding: 11px 22px; }
+
+#champion-panel {
+  position: absolute; left: 16px; bottom: 16px; display: flex; align-items: flex-end; gap: 10px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+}
+#portrait {
+  width: 84px; height: 84px; border-radius: 8px; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #bff0ff, #2a7ca8 55%, #122e47);
+  border: 2px solid var(--azure); font-size: 38px; font-weight: 800; color: #eaf9ff;
+}
+.vitals { width: 210px; display: grid; gap: 5px; }
+.vital-row { font-size: 13px; font-weight: 700; color: #cfe8f6; }
+.bar { position: relative; height: 16px; border-radius: 4px; background: #1b2733; overflow: hidden; border: 1px solid rgba(255,255,255,0.09); }
+.bar .fill { height: 100%; transition: width 90ms linear; }
+.bar.hp .fill { background: linear-gradient(90deg, #2fa36a, #6fe29b); }
+.bar.mp .fill { background: linear-gradient(90deg, #306fc0, #73b8ff); }
+.bar span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; font-weight: 700; text-shadow: 0 1px 2px #000; }
+
+#ability-bar { position: absolute; left: 50%; transform: translateX(-50%); bottom: 16px; display: flex; gap: 8px; }
+.ability {
+  position: relative; width: 68px; height: 68px; border-radius: 10px; overflow: hidden;
+  display: grid; place-items: center; text-align: center;
+  background: linear-gradient(145deg, #1b3346, #0d1b28); border: 1px solid var(--border);
+  box-shadow: inset 0 0 20px rgba(76, 190, 240, 0.08), 0 8px 24px rgba(0,0,0,0.4);
+}
+.ability.ultimate { border-color: rgba(245, 200, 110, 0.6); background: linear-gradient(145deg, #4a3620, #1d1610); }
+.ability .key { position: absolute; top: 3px; left: 6px; font-size: 11px; color: var(--muted); font-weight: 700; }
+.ability .ability-name { font-size: 11px; padding: 12px 4px 0; line-height: 1.15; }
+.ability .cooldown { position: absolute; inset: 0; display: none; place-items: center; background: rgba(0,0,0,0.68); font-size: 21px; font-weight: 800; }
+.ability.cooling .cooldown { display: grid; }
+
+#minimap-wrap {
+  position: absolute; right: 16px; top: 58px; width: 220px;
+  background: var(--panel); padding: 6px; border: 1px solid var(--border); border-radius: 8px;
+}
+#minimap { width: 100%; height: auto; display: block; border-radius: 4px; }
+.minimap-label { text-align: center; font-size: 9px; letter-spacing: 0.16em; color: var(--muted); padding-top: 5px; }
+
+#combat-log { position: absolute; right: 16px; top: 306px; width: 220px; display: grid; gap: 3px; font-size: 11px; color: #c7d9e5; text-shadow: 0 1px 2px #000; }
+#combat-log div { background: rgba(8, 16, 24, 0.6); padding: 4px 6px; border-radius: 4px; }
+
+#respawn-overlay {
+  position: absolute; inset: 46px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; background: rgba(50, 8, 8, 0.38); pointer-events: none; font-size: 26px; font-weight: 700;
+}
+#respawn-overlay strong { font-size: 18px; color: #ffd4cd; }
+.hidden { display: none !important; }
+
+.overlay { position: absolute; inset: 0; background: rgba(3, 7, 12, 0.82); display: grid; place-items: center; z-index: 20; }
+.panel { background: linear-gradient(160deg, #111f2c, #09111b); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 24px 80px rgba(0,0,0,0.7); max-height: 86vh; overflow: auto; }
+.panel.wide { width: min(1020px, 94vw); }
+.panel header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.panel h2 { margin: 0; font-size: 20px; letter-spacing: 0.06em; }
+#shop-grid, #champion-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.shop-item, .champion-card { border: 1px solid var(--border); border-radius: 8px; padding: 12px; background: rgba(20,38,54,0.55); cursor: pointer; }
+.shop-item:hover, .champion-card:hover { border-color: var(--azure); background: rgba(34,66,90,0.75); }
+.shop-item h3, .champion-card h3 { margin: 0 0 4px; font-size: 14px; }
+.shop-item .price { color: #f5cf7a; font-weight: 700; font-size: 12px; }
+.shop-item p, .champion-card p { margin: 6px 0 0; font-size: 11px; color: var(--muted); line-height: 1.35; }
+.result-panel { width: min(420px, 92vw); text-align: center; }
+.result-panel h1 { color: var(--azure); }
+
+@media (max-width: 760px) {
+  #minimap-wrap { width: 132px; }
+  #combat-log { display: none; }
+  .ability { width: 52px; height: 52px; }
+  #portrait { width: 62px; height: 62px; }
+  .vitals { width: 140px; }
+  .brand { display: none; }
+}
